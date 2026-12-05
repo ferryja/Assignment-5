@@ -3,7 +3,19 @@ import "./styles/mug.scss";
 import { createPinia } from "pinia";
 import piniaPluginPersistedState from "pinia-plugin-persistedstate";
 import App from "./App.vue";
+import { useBeverageStore } from "./stores/beverageStore";
+
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedState);
 
-createApp(App).use(pinia).mount("#app");
+const app = createApp(App);
+app.use(pinia);
+
+async function startApp() {
+  const beverageStore = useBeverageStore();
+  await beverageStore.init();
+
+  app.mount("#app");
+}
+
+startApp();
